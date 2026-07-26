@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============ SEO ============ -->
+<title>Igor — Backend Engineering for Products Built to Last</title>
+<meta name="description" content="Senior backend engineer with 15+ years of experience. I help companies build, strengthen and refine reliable, maintainable backend systems — Python, data and distributed systems.">
+<meta name="author" content="Igor">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forwardtoigor.com/">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Igor — Backend Engineering for Products Built to Last">
+<meta property="og:description" content="Senior backend engineer. Reliable, maintainable backend systems built the right way.">
+<meta property="og:url" content="https://forwardtoigor.com/">
+<meta property="og:site_name" content="Forward to Igor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Igor — Backend Engineering for Products Built to Last">
+<meta name="twitter:description" content="Senior backend engineer. Reliable, maintainable backend systems built the right way.">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Igor",
+  "jobTitle": "Senior Backend Engineer",
+  "description": "Independent backend engineering consultant with 15+ years of experience building reliable, maintainable systems.",
+  "url": "https://forwardtoigor.com/",
+  "knowsAbout": ["Backend Engineering", "System Design", "Python", "PostgreSQL", "Distributed Systems", "Data Engineering"],
+  "sameAs": ["https://linkedin.com/in/igor-shraga-177a546"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1a1236;
+    --ink-soft:#4a4270;
+    --violet:#6d28d9;
+    --violet-bright:#7c3aed;
+    --indigo:#4338ca;
+    --lav:#f3f0fb;
+    --lav-2:#ece7f8;
+    --paper:#faf9fe;
+    --white:#ffffff;
+    --deep:#241a52;
+    --deep-2:#2e2168;
+    --line:rgba(45,33,104,.12);
+    --grad: linear-gradient(120deg,#4338ca 0%,#7c3aed 100%);
+    --mono:'JetBrains Mono',monospace;
+    --sans:'Space Grotesk',system-ui,sans-serif;
+    --serif:'Fraunces',Georgia,serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  section{position:relative}
+
+  /* ===== chevron signature ===== */
+  .chev{display:inline-flex;align-items:center;gap:-4px}
+  .chev svg{display:block}
+
+  /* ===== eyebrow ===== */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--violet-bright);
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-weight:500;
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--grad)}
+
+  /* ===== nav ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    backdrop-filter:blur(12px);
+    background:rgba(250,249,254,.78);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s;
+  }
+  header.scrolled{border-bottom-color:var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo .mark{color:var(--violet-bright)}
+  .logo .name{font-family:var(--serif);font-size:1.7rem;font-weight:600;letter-spacing:-.01em;line-height:1}
+  .logo .tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--violet);text-transform:uppercase;margin-top:2px}
+  .navlinks{display:flex;align-items:center;gap:38px}
+  .navlinks a{font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:color .2s;position:relative}
+  .navlinks a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--grad);transition:width .25s}
+  .navlinks a:not(.btn):hover{color:var(--ink)}
+  .navlinks a:not(.btn):hover::after{width:100%}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--grad);color:#fff !important;
+    padding:12px 22px;border-radius:10px;
+    font-weight:700;font-size:.92rem;letter-spacing:.01em;
+    text-shadow:0 1px 2px rgba(20,10,60,.35);
+    box-shadow:0 6px 20px -8px rgba(109,40,217,.55);
+    transition:transform .2s,box-shadow .2s;
+    border:none;cursor:pointer;
+  }
+  .btn svg *{stroke:#fff}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(109,40,217,.6)}
+  .btn svg{transition:transform .2s}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;font-size:.95rem;color:var(--ink);
+    padding-bottom:3px;border-bottom:2px solid var(--ink);
+    transition:gap .2s,color .2s,border-color .2s;
+  }
+  .btn-ghost:hover{gap:12px;color:var(--violet-bright);border-color:var(--violet-bright)}
+
+  /* ===== hero ===== */
+  .hero{padding:88px 0 96px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(2.6rem,5.4vw,4.4rem);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin-bottom:26px;
+  }
+  .hero h1 .hl{
+    background:var(--grad);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    font-style:italic;
+  }
+  .hero p.lead{font-size:1.16rem;color:var(--ink-soft);max-width:34ch;margin-bottom:38px}
+  .hero-cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+
+  /* animated fast-forward glyph */
+  .ff{position:relative;justify-self:center;width:100%;max-width:440px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+  .ff svg{width:100%;height:auto;overflow:visible}
+  .ff-arrow{fill:none;stroke:url(#hg);stroke-width:14;stroke-linejoin:round;stroke-linecap:round}
+  .ff-arrow.a1{animation:pulse 3.4s ease-in-out infinite}
+  .ff-arrow.a2{animation:pulse 3.4s ease-in-out infinite .35s}
+  @keyframes pulse{0%,100%{opacity:.42;transform:translateX(0)}50%{opacity:1;transform:translateX(14px)}}
+  .ff .orbit{fill:var(--violet-bright);opacity:.5}
+  .ff .o1{animation:float 5s ease-in-out infinite}
+  .ff .o2{animation:float 6.5s ease-in-out infinite .8s}
+  .ff .o3{animation:float 4.4s ease-in-out infinite 1.4s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  /* ===== what i do ===== */
+  .services{padding:24px 0 96px;text-align:center}
+  .services .head{text-align:center;margin-bottom:64px}
+  .services h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.7rem);letter-spacing:-.015em;margin:18px 0 14px}
+  .services .head p{color:var(--ink-soft);font-size:1.05rem;max-width:44ch;margin:0 auto}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;text-align:left}
+  .svc{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:18px;padding:34px 30px;
+    position:relative;overflow:hidden;
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .svc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .svc:hover{transform:translateY(-5px);box-shadow:0 22px 44px -22px rgba(45,33,104,.28);border-color:transparent}
+  .svc:hover::before{transform:scaleX(1)}
+  .svc .ic{width:52px;height:52px;border-radius:13px;background:var(--lav);display:flex;align-items:center;justify-content:center;color:var(--violet-bright);margin-bottom:20px}
+  .svc h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .svc h3 .chev{color:var(--violet-bright)}
+  .svc .sub{color:var(--ink-soft);font-size:.96rem;margin-bottom:20px}
+  .svc ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .svc li{font-size:.92rem;color:var(--ink);display:flex;gap:11px;align-items:flex-start}
+  .svc li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--grad);margin-top:8px;transform:rotate(45deg)}
+
+  /* ===== approach (dark band) ===== */
+  .approach{background:linear-gradient(135deg,var(--deep) 0%,var(--deep-2) 100%);color:#fff;padding:88px 0}
+  .approach-inner{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:start}
+  .approach h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.8vw,2.9rem);line-height:1.08;letter-spacing:-.015em}
+  .approach .eyebrow{color:#c4b5fd;margin-bottom:22px}
+  .approach .eyebrow::before{background:linear-gradient(90deg,#a78bfa,#c4b5fd)}
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:38px 44px}
+  .step .num{font-family:var(--mono);font-size:.72rem;color:#a78bfa;letter-spacing:.1em;margin-bottom:12px;display:block}
+  .step .ic{color:#c4b5fd;margin-bottom:14px}
+  .step h4{font-size:1.12rem;font-weight:600;margin-bottom:9px}
+  .step p{color:rgba(255,255,255,.66);font-size:.92rem;line-height:1.5}
+
+  /* ===== selected work ===== */
+  .work{padding:92px 0}
+  .work .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:20px;flex-wrap:wrap}
+  .work h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.7rem);letter-spacing:-.015em;margin-top:14px}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:18px;
+    padding:30px;display:flex;flex-direction:column;gap:16px;
+    transition:transform .25s,box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 22px 44px -22px rgba(45,33,104,.26)}
+  .card .top{display:flex;align-items:center;gap:14px}
+  .card .badge{width:46px;height:46px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+  .card h3{font-family:var(--serif);font-size:1.28rem;font-weight:600;line-height:1.1}
+  .card .kind{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--violet-bright);margin-top:3px}
+  .card p{font-size:.94rem;color:var(--ink-soft);flex:1}
+  .stack{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:var(--mono);font-size:.72rem;background:var(--lav);color:var(--indigo);padding:5px 11px;border-radius:7px;font-weight:500}
+  .viewmore{font-family:var(--sans)}
+
+  /* ===== about + contact ===== */
+  .foot{background:linear-gradient(180deg,var(--lav) 0%,var(--lav-2) 100%);padding:88px 0 40px}
+  .foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-bottom:64px;border-bottom:1px solid var(--line)}
+  .about h2{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.15;letter-spacing:-.01em;margin:16px 0 16px;max-width:20ch}
+  .about > p{color:var(--ink-soft);max-width:42ch;margin-bottom:30px}
+  .facts{list-style:none;display:grid;gap:14px}
+  .facts li{display:flex;align-items:center;gap:13px;font-size:.98rem;font-weight:500}
+  .facts .tick{width:22px;height:22px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .contact h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3.2vw,2.5rem);letter-spacing:-.015em;margin:16px 0 12px}
+  .contact > p{color:var(--ink-soft);margin-bottom:30px;font-size:1.05rem}
+  .contact-links{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+  .contact-links a{display:flex;align-items:center;gap:13px;font-weight:500;color:var(--ink);transition:color .2s,gap .2s}
+  .contact-links a:hover{color:var(--violet-bright);gap:17px}
+  .contact-links .ic{width:38px;height:38px;border-radius:10px;background:var(--white);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--violet-bright);flex:none}
+  .ns-email{font-size:.95rem;color:var(--ink);margin-top:4px}
+  .ns-email b{font-weight:600;color:var(--violet-bright);font-style:normal}
+  .copyright{display:flex;justify-content:space-between;align-items:center;padding-top:26px;gap:16px;flex-wrap:wrap}
+  .copyright p{font-size:.85rem;color:var(--ink-soft)}
+  .copyright .logo .name{font-size:1.2rem}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  .mobile-toggle{display:none;background:none;border:none;color:var(--ink);cursor:pointer}
+
+  @media(max-width:900px){
+    .wrap{padding:0 22px}
+    .hero-grid{grid-template-columns:1fr;gap:20px}
+    .ff{grid-row:1;max-width:280px;margin-bottom:8px}
+    .hero p.lead{max-width:none}
+    .svc-grid,.work-grid{grid-template-columns:1fr}
+    .approach-inner{grid-template-columns:1fr;gap:36px}
+    .steps{gap:30px}
+    .foot-grid{grid-template-columns:1fr;gap:44px}
+    .navlinks{display:none}
+    .navlinks.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:20px;background:var(--paper);padding:26px 22px;border-bottom:1px solid var(--line)}
+    .mobile-toggle{display:block}
+  }
+  @media(max-width:560px){
+    .steps{grid-template-columns:1fr}
+    .hero{padding:56px 0 64px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- shared chevron svg symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chevron" viewBox="0 0 22 20">
+    <path d="M3 3l7 7-7 7M11 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header id="header">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo" aria-label="Forward to Igor — home">
+        <span class="mark chev"><svg width="30" height="27"><use href="#chevron"/></svg></span>
+        <span>
+          <span class="name">Igor</span><br>
+          <span class="tag">Forward to Igor</span>
+        </span>
+      </a>
+      <div class="navlinks" id="menu">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn">Let's talk <svg width="15" height="15"><use href="#chevron"/></svg></a>
+      </div>
+      <button class="mobile-toggle" id="toggle" aria-label="Toggle menu">
+        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h18M4 13h18M4 19h18"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <h1>Thoughtful backend engineering for products <span class="hl">built to last.</span></h1>
+        <p class="lead">I help companies build, strengthen and refine backend systems that are reliable, maintainable and built the right way.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn">Let's talk <svg width="15" height="15"><use href="#chevron"/></svg></a>
+          <a href="#services" class="btn-ghost">See how I work
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v10M3 8l4 4 4-4"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="ff reveal" aria-hidden="true">
+        <svg viewBox="0 0 300 240">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4338ca"/>
+              <stop offset="1" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <circle class="orbit o1" cx="42" cy="60" r="5"/>
+          <circle class="orbit o2" cx="268" cy="72" r="4"/>
+          <circle class="orbit o3" cx="250" cy="196" r="6"/>
+          <path class="ff-arrow a1" d="M60 60 L150 120 L60 180"/>
+          <path class="ff-arrow a2" d="M150 60 L240 120 L150 180"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">What I do</span>
+        <h2>The right engineering at the right time.</h2>
+        <p>From new products to complex systems, I bring structure, clarity and care to every stage.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <div class="ic">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h13v16H4zM4 5l-1 3M17 21l3-1V4l-3 1M8 11h5M8 15h5"/></svg>
+          </div>
+          <h3><span class="chev"><svg width="18" height="16"><use href="#chevron"/></svg></span>Build</h3>
+          <p class="sub">Building new products from the ground up.</p>
+          <ul>
+            <li>Architecture &amp; system design</li>
+            <li>Backend development</li>
+            <li>Data modeling &amp; integrations</li>
+            <li>Secure, scalable foundations</li>
+          </ul>
+        </article>
+        <article class="svc reveal">
+          <div class="ic">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18h20M6 18V9M18 18V9M4 11c4-5 12-5 16 0M8 18v-4M16 18v-4M12 18v-6"/></svg>
+          </div>
+          <h3><span class="chev"><svg width="18" height="16"><use href="#chevron"/></svg></span>Bridge</h3>
+          <p class="sub">Keeping your delivery steady while you grow.</p>
+          <ul>
+            <li>Senior engineering support</li>
+            <li>Filling gaps during hiring or transitions</li>
+            <li>Improving processes &amp; code quality</li>
+            <li>Keeping the system moving forward</li>
+          </ul>
+        </article>
+        <article class="svc reveal">
+          <div class="ic">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="13" cy="13" r="6"/><ellipse cx="13" cy="13" rx="12" ry="4.5" transform="rotate(-20 13 13)"/><path d="M20 5l.6 1.6L22 7l-1.4.4L20 9l-.6-1.6L18 7l1.4-.4z"/></svg>
+          </div>
+          <h3><span class="chev"><svg width="18" height="16"><use href="#chevron"/></svg></span>Beyond</h3>
+          <p class="sub">Improving, refactoring and solving complex technical challenges.</p>
+          <ul>
+            <li>Architecture &amp; code reviews</li>
+            <li>Performance &amp; scalability</li>
+            <li>Refactoring &amp; technical debt</li>
+            <li>Hard problems, solved properly</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach" id="approach">
+    <div class="wrap approach-inner">
+      <div class="reveal">
+        <span class="eyebrow">My approach</span>
+        <h2>Careful thinking.<br>Clean systems.<br>Built to last.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="num">01</span>
+          <div class="ic"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="13" cy="13" r="9"/><circle cx="13" cy="13" r="3"/><path d="M13 1v4M13 21v4M1 13h4M21 13h4"/></svg></div>
+          <h4>Understand deeply</h4>
+          <p>I take time to understand the real problem, not just the symptoms.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">02</span>
+          <div class="ic"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11v11H4zM8 8l4 4M15 15l6 6M17 15h4v4"/></svg></div>
+          <h4>Design with intention</h4>
+          <p>Simple, maintainable architecture that fits today and tomorrow.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">03</span>
+          <div class="ic"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6l-6 7 6 7M17 6l6 7-6 7"/></svg></div>
+          <h4>Write clean, reliable code</h4>
+          <p>Readable, tested and built with quality as a default.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">04</span>
+          <div class="ic"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2l9 4v6c0 6-4 9-9 11-5-2-9-5-9-11V6z"/><path d="M9 12l3 3 5-6"/></svg></div>
+          <h4>Think long-term</h4>
+          <p>Systems that are easy to maintain, extend and trust.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="head">
+        <div class="reveal">
+          <span class="eyebrow">Selected work</span>
+          <h2>Real problems. Real solutions.</h2>
+        </div>
+        <a href="#contact" class="btn-ghost viewmore reveal">View more work
+          <svg width="15" height="14"><use href="#chevron"/></svg>
+        </a>
+      </div>
+      <div class="work-grid">
+        <article class="card reveal">
+          <div class="top">
+            <span class="badge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3h8l2 4v14H6V7zM6 7h12M11 12h2M9 16h6"/></svg></span>
+            <div><h3>AI Marketing &amp; Sales Platform</h3><div class="kind">Founding CTO</div></div>
+          </div>
+          <p>Led all technical and product work for an AI agency product and autonomous AI salesperson — from LLM agent orchestration to the full backend and data layer.</p>
+          <div class="stack"><span class="chip">Python</span><span class="chip">OpenAI</span><span class="chip">LangChain</span><span class="chip">CrewAI</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="top">
+            <span class="badge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2l9 4v6c0 6-4 9-9 11-5-2-9-5-9-11V6z"/><path d="M9 12l3 3 5-6"/></svg></span>
+            <div><h3>Threat Intelligence Engine</h3><div class="kind">Founding CTO · Cybersecurity</div></div>
+          </div>
+          <p>Built a product for CISOs that fused organizational data with threat intelligence to surface insight on threat actors, with fast search over large datasets.</p>
+          <div class="stack"><span class="chip">Python</span><span class="chip">Elasticsearch</span><span class="chip">Meilisearch</span><span class="chip">Pandas</span><span class="chip">AWS</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="top">
+            <span class="badge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6M12 3v5M5 21l7-13 7 13zM8 17h8"/></svg></span>
+            <div><h3>API Data Acquisition Platform</h3><div class="kind">Senior Engineer · API Security</div></div>
+          </div>
+          <p>Developed features for a data acquisition team at an API security company, building backend services and interfaces that collected and processed traffic at scale.</p>
+          <div class="stack"><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">Vue.js</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="top">
+            <span class="badge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
+            <div><h3>Computer Vision &amp; ML Systems</h3><div class="kind">Senior Engineer</div></div>
+          </div>
+          <p>Built machine-learning and computer-vision software, the data pipelines feeding it, and embedded C/C++ vision libraries for production devices.</p>
+          <div class="stack"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">C/C++</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="top">
+            <span class="badge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="12" width="18" height="5" rx="1"/><path d="M7 6.5h.01M7 14.5h.01"/></svg></span>
+            <div><h3>Data Pipelines &amp; Tooling</h3><div class="kind">Infrastructure</div></div>
+          </div>
+          <p>Designed data pipelines integrating third-party APIs and internal tooling that gave engineering teams reliable, repeatable access to their data.</p>
+          <div class="stack"><span class="chip">Python</span><span class="chip">MongoDB</span><span class="chip">Elasticsearch</span><span class="chip">Docker</span><span class="chip">Linux</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="top">
+            <span class="badge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16M8 3v18"/></svg></span>
+            <div><h3>Healthcare Backend Services</h3><div class="kind">Senior Engineer · MedTech</div></div>
+          </div>
+          <p>Backend engineering for a health-tech product, delivering reliable services and containerized deployments in a domain where correctness matters.</p>
+          <div class="stack"><span class="chip">Python</span><span class="chip">Firebase</span><span class="chip">Docker</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + CONTACT -->
+  <section class="foot" id="about">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="about reveal">
+          <span class="eyebrow">About me</span>
+          <h2>Senior backend engineer with 15+ years building reliable systems.</h2>
+          <p>I enjoy complex challenges, clean design and systems that stand the test of time.</p>
+          <ul class="facts">
+            <li><span class="tick"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-6"/></svg></span>15+ years in backend engineering</li>
+            <li><span class="tick"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-6"/></svg></span>Strong in Python, data and systems</li>
+            <li><span class="tick"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-6"/></svg></span>Focused on quality, reliability and clarity</li>
+            <li><span class="tick"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-6"/></svg></span>Independent consultant</li>
+            <li><span class="tick"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-6"/></svg></span>Based in Israel, working with global teams</li>
+          </ul>
+        </div>
+        <div class="contact reveal" id="contact">
+          <span class="eyebrow">Let's talk</span>
+          <h2>Have a project in mind?</h2>
+          <p>Tell me about it.</p>
+          <a id="cta-email" href="#" class="btn">Start a conversation <svg width="15" height="15"><use href="#chevron"/></svg></a>
+          <div class="contact-links">
+            <a id="link-email" href="#">
+              <span class="ic"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 4h14v11H2zM2 5l7 5 7-5"/></svg></span>
+              <span class="link-text"></span>
+            </a>
+            <noscript>
+              <p class="ns-email">Email: hello&nbsp;<b>at</b>&nbsp;forwardtoigor&nbsp;<b>dot</b>&nbsp;com</p>
+            </noscript>
+            <a id="link-linkedin" href="#" target="_blank" rel="noopener">
+              <span class="ic"><svg width="18" height="18" fill="currentColor"><path d="M3 3.5a1.5 1.5 0 11-.001 3.001A1.5 1.5 0 013 3.5zM1.7 7.7h2.6V16H1.7zM6 7.7h2.5v1.1h.04c.35-.63 1.2-1.3 2.46-1.3 2.63 0 3.1 1.6 3.1 3.7V16h-2.6v-3.4c0-.8 0-1.9-1.15-1.9s-1.33.9-1.33 1.84V16H6z"/></svg></span>
+              <span class="link-text"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <a href="#top" class="logo">
+          <span class="mark chev"><svg width="24" height="21"><use href="#chevron"/></svg></span>
+          <span class="name">Igor</span>
+        </a>
+        <p>© <span id="year"></span> Forward to Igor · Backend engineering, built to last.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  /* ┌─────────────────────────────────────────────┐
+     │  EDIT THESE VALUES ONLY                       │
+     │  Email is split so no bot can scrape a clean  │
+     │  address from the page source. Just fill in   │
+     │  the two parts below.                         │
+     └─────────────────────────────────────────────┘ */
+  const EMAIL_USER   = "igor.shraga";              // part before the @
+  const EMAIL_DOMAIN = "gmail.com";  // part after the @
+  const LINKEDIN     = "linkedin.com/in/igor-shraga-177a546"; // without https://
+  /* ─────────────────────────────────────────────── */
+
+  // Assemble the address only at runtime (never stored joined in source)
+  const EMAIL = EMAIL_USER + String.fromCharCode(64) + EMAIL_DOMAIN;
+
+  // Email — button + link
+  document.getElementById('cta-email').href = "mailto:" + EMAIL;
+  const emailLink = document.getElementById('link-email');
+  emailLink.href = "mailto:" + EMAIL;
+  emailLink.querySelector('.link-text').textContent = EMAIL;
+
+  // LinkedIn — link
+  const liLink = document.getElementById('link-linkedin');
+  liLink.href = "https://" + LINKEDIN;
+  liLink.querySelector('.link-text').textContent = LINKEDIN;
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // sticky header border
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10));
+
+  // mobile menu
+  const toggle = document.getElementById('toggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
